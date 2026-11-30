@@ -4,6 +4,7 @@ import sqlite3
 import os
 import re
 import hashlib
+import tempfile
 import hmac
 import secrets
 import json
@@ -748,6 +749,24 @@ def stat_card(icon, label, value, footnote=None):
 def as_list(value):
     return value if isinstance(value, list) else []
 
+def parse_uploaded_resume(uploaded_file):
+    """Convert Streamlit upload into a temporary file for the resume parser."""
+    suffix = os.path.splitext(uploaded_file.name)[1].lower()
+    temp_path = None
+
+    try:
+        with tempfile.NamedTemporaryFile(
+            delete=False,
+            suffix=suffix
+        ) as temp_file:
+            temp_file.write(uploaded_file.getvalue())
+            temp_path = temp_file.name
+
+        return parse_resume(temp_path)
+
+    finally:
+        if temp_path and os.path.exists(temp_path):
+            os.remove(temp_path)
 
 def candidate_table(candidates):
     return pd.DataFrame(
@@ -1047,7 +1066,7 @@ elif page == "Smart Screening":
         bar = st.progress(0, text="Preparing resume extraction...")
         for i, file in enumerate(uploads):
             try:
-                parsed.append(parse_resume(file.getvalue(), file.name))
+                parsed.append(parse_uploaded_resume(file))
             except Exception as e:
                 errors.append(f"{file.name}: {e}")
             bar.progress((i + 1) / len(uploads), text=f"Processing resume {i + 1} of {len(uploads)}")

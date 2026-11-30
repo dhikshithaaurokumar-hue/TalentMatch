@@ -1,0 +1,6 @@
+Candidate ID: CANDIDATE_027
+Education: B.Sc Data Science
+Experience: 1 years
+Skills: Python, Data Structures, SQL, Git
+Projects:
+- Developed a simple web application as a college project.

@@ -1,0 +1,6 @@
+Candidate ID: CANDIDATE_023
+Education: B.Sc Data Science
+Experience: 2 years
+Skills: Python, NLP, Deep Learning, TensorFlow
+Projects:
+- Developed a simple web application as a college project.
