@@ -1,5 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
 .venv/
-.venv/
+venv/
+
+# Secrets
+.env
+.env.*
+!.env.example
 .streamlit/secrets.toml
-talentmatch_users.db
+
+# Databases and vector storage
+*.db
+*.sqlite
+*.sqlite3
+chroma_db/
+
+# IDE and OS
+.vscode/
+.idea/
 .DS_Store
+Thumbs.db
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Temporary files
+*.log
+*.tmp
