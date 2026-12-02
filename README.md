@@ -1,68 +1,245 @@
-# TalentMatch — AI Resume Screening & Recruitment Assistant
+# TalentMatch – AI Resume Screening & Recruitment Agent
 
-A beginner-friendly Streamlit prototype that extracts resume text, detects skills, compares candidates with a job description, ranks them with transparent reasons, and drafts interview questions and shortlist emails.
+An AI-powered recruitment assistant built with **Python and Streamlit** to simplify resume screening, candidate evaluation, and recruitment workflow management.
 
-## Important limitations
-- This is a prototype, not a validated hiring product.
-- Scores are approximate decision-support signals, not probabilities of job performance.
-- The parser uses simple rules and can miss information or misread formats.
-- The semantic score uses Sentence Transformers when available, with TF-IDF fallback.
-- ChromaDB is listed as an optional next-step vector store; this starter version performs direct pairwise comparison rather than persisting a vector index.
-- Human recruiters must verify all extracted information and make all hiring decisions.
-- Use synthetic, dummy, or properly authorized data only. Do not upload sensitive personal data.
+TalentMatch helps recruiters analyze job descriptions, extract candidate information from resumes, calculate job-match scores, and manage shortlisted candidates through an interactive dashboard.
 
-## Setup (Windows / VS Code)
+---
 
-1. Install Python 3.10 or newer.
-2. Open this folder in VS Code.
-3. Create a virtual environment:
+## 🚀 Features
 
-   ```powershell
-   py -m venv .venv
-   .venv\\Scripts\\activate
-   ```
+### 1. Smart Resume Screening
+- Upload resumes in supported PDF, DOCX, and TXT formats.
+- Extract relevant candidate information.
+- Process multiple resumes for screening.
 
-4. Install packages:
+### 2. Job Description Analysis
+- Analyze job descriptions.
+- Identify required and preferred skills.
+- Extract minimum experience requirements.
 
-   ```powershell
-   python -m pip install --upgrade pip
-   pip install -r requirements.txt
-   ```
+### 3. Intelligent Candidate Matching
+- Compare candidate profiles against job requirements.
+- Evaluate required skills, preferred skills, and experience.
+- Use semantic similarity to improve candidate matching.
+- Generate candidate match scores and rankings.
 
-5. Run:
+### 4. Candidate Management
+- View and manage screened candidates.
+- Track candidate recruitment stages.
+- Save candidate pipeline information.
+- Maintain recruitment notes.
 
-   ```powershell
-   streamlit run app.py
-   ```
+### 5. AI-Powered Recruitment Assistance
+- Generate interview questions.
+- Draft shortlist notification emails.
+- Use Google Gemini for AI-assisted recruitment tasks.
 
-6. Your browser should open the TalentMatch dashboard.
+### 6. Recruitment Dashboard
+- Overview of recruitment activity.
+- Candidate pipeline tracking.
+- Recruitment analytics.
+- Fairness review tools.
 
-## Optional Gemini setup
+---
 
-Set an environment variable before starting Streamlit:
+## 🛠️ Technology Stack
 
-```powershell
-$env:GOOGLE_API_KEY="your_key_here"
-streamlit run app.py
+| Category | Technologies |
+|---|---|
+| Programming Language | Python |
+| Frontend & Dashboard | Streamlit |
+| Data Processing | Pandas |
+| Resume Parsing | PyMuPDF, python-docx |
+| Machine Learning | Sentence Transformers, Scikit-learn |
+| AI Integration | Google Gemini API |
+| Database | SQLite |
+| Vector Database Package | ChromaDB (dependency included; integration may vary) |
+
+---
+
+## 🏗️ Project Architecture
+
+```text
+TalentMatch/
+│
+├── app.py                  # Streamlit application
+├── resume_parser.py        # Resume text extraction
+├── job_analyzer.py         # Job description analysis
+├── matching_engine.py      # Candidate matching and ranking
+├── ai_helpers.py           # Gemini AI integration
+│
+├── requirements.txt        # Python dependencies
+├── .gitignore              # Ignored files
+│
+├── .streamlit/
+│   └── secrets.toml        # Local API configuration
+│
+└── README.md               # Project documentation
 ```
 
-Without an API key, interview questions and email drafts use local templates.
+### Application Workflow
 
-## Suggested demo
+1. Recruiter uploads candidate resumes.
+2. Resume parser extracts text and relevant information.
+3. Job analyzer identifies job requirements.
+4. Matching engine evaluates candidate profiles.
+5. Candidates are ranked based on matching results.
+6. Recruitment information is managed through the Streamlit dashboard.
+7. AI helpers assist with interview questions and shortlist email drafts.
 
-1. Paste a job description requiring Python, SQL and machine learning.
-2. Upload 3–5 synthetic resumes in PDF, DOCX or TXT format.
-3. Parse resumes.
-4. Run candidate matching.
-5. Open Candidate details and review matched/missing skills and explanations.
-6. Generate interview questions and an email draft.
-7. Run the name-swap fairness demonstration.
+---
 
-## Suggested future improvements for the full project brief
+## ⚙️ Installation & Setup
 
-- Generate at least 50 synthetic resumes and 5 job descriptions.
-- Add a ChromaDB collection and persistent embedding search.
-- Improve parsing with structured LLM extraction and validation.
-- Add recruiter-defined must-have and preferred skills separately.
-- Add at least 10 documented evaluation scenarios, including keyword stuffing, career gaps, unusual formats, and name swapping.
-- Add audit logs, consent/privacy controls, accessibility review, and human approval workflow.
+### Prerequisites
+
+- Python 3.10 or newer
+- Git
+- pip
+- Google Gemini API key (for AI-powered features)
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/sofeee13/TalentMatch.git
+```
+
+### Step 2: Navigate to the Project
+
+```bash
+cd TalentMatch
+```
+
+### Step 3: Switch to the Development Branch
+
+```bash
+git checkout upgrade/complete-talentmatch
+```
+
+> Use this branch if you want the latest development version. The `main` branch may not contain the latest changes.
+
+### Step 4: Create a Virtual Environment
+
+**macOS / Linux**
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+**Windows**
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate
+```
+
+### Step 5: Install Dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### Step 6: Configure the Gemini API Key
+
+Create a file named `secrets.toml` inside the `.streamlit` folder.
+
+```toml
+GOOGLE_API_KEY = "YOUR_GEMINI_API_KEY"
+```
+
+Get your API key from:
+
+https://aistudio.google.com/apikey
+
+**Important:** Never upload your actual API key or `secrets.toml` file to GitHub.
+
+### Step 7: Run the Application
+
+```bash
+python -m streamlit run app.py
+```
+
+The application will open in your browser.
+
+---
+
+## 📂 Core Modules
+
+| File | Responsibility |
+|---|---|
+| `app.py` | Main Streamlit interface and application workflow |
+| `resume_parser.py` | Extracts text from uploaded resumes |
+| `job_analyzer.py` | Analyzes job descriptions and requirements |
+| `matching_engine.py` | Calculates candidate matching scores and rankings |
+| `ai_helpers.py` | Handles AI-generated interview questions and email drafts |
+| `requirements.txt` | Manages project dependencies |
+
+---
+
+## 🔐 Security & Privacy
+
+- Keep API keys and credentials outside version control.
+- Do not commit `.streamlit/secrets.toml`.
+- Do not upload real candidate resumes or personal information to a public repository.
+- Use appropriate access controls when handling recruitment data.
+
+---
+
+## ☁️ Deployment
+
+TalentMatch can be deployed using Streamlit Community Cloud.
+
+1. Push the project to GitHub.
+2. Visit https://share.streamlit.io/
+3. Connect your GitHub account.
+4. Select the `TalentMatch` repository.
+5. Select the `upgrade/complete-talentmatch` branch, unless you have merged the changes into `main`.
+6. Set the main file path to `app.py`.
+7. Add your `GOOGLE_API_KEY` in the deployment Secrets settings.
+8. Deploy the application.
+
+**Deployment note:** The current application uses SQLite. Local SQLite storage may not be persistent across cloud restarts or redeployments. A hosted database is recommended for production use.
+
+---
+
+## 🤝 Contributing
+
+Contributions, suggestions, and improvements are welcome!
+
+1. Fork the repository.
+2. Create a new feature branch.
+3. Make your changes.
+4. Test your changes locally.
+5. Submit a pull request.
+
+---
+
+## 🔮 Future Enhancements
+
+Potential improvements for future versions:
+
+- Advanced resume parsing and information extraction.
+- Improved candidate ranking and explainability.
+- Integration with a persistent cloud database.
+- Automated recruitment workflow notifications.
+- Expanded bias detection and fairness evaluation.
+- Recruiter collaboration and role-based access.
+- Additional document formats and OCR support.
+
+---
+
+## ⚠️ Disclaimer
+
+TalentMatch is a recruitment assistance tool. Candidate match scores should support, not replace, human evaluation. Recruiters should independently verify candidate qualifications and assess candidates fairly.
+
+---
+
+## 👨‍💻 Project
+
+**TalentMatch – AI Resume Screening & Recruitment Agent**
+
+GitHub Repository: https://github.com/sofeee13/TalentMatch
+
+Built with Python, Streamlit, Machine Learning, and Google Gemini AI.

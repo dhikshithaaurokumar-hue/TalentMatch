@@ -1,0 +1,6 @@
+Candidate ID: CANDIDATE_045
+Education: B.Tech Computer Science
+Experience: 1 years
+Skills: Python, Data Structures, SQL, Git
+Projects:
+- Built a student performance prediction project.

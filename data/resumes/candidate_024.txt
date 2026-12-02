@@ -1,0 +1,6 @@
+Candidate ID: CANDIDATE_024
+Education: MCA
+Experience: 3 years
+Skills: React, JavaScript, Node.js, CSS
+Projects:
+- Analyzed public transport data using Python.

@@ -1,0 +1,6 @@
+Candidate ID: CANDIDATE_016
+Education: MCA
+Experience: 1.5 years
+Skills: Power BI, Excel, SQL, Data Analysis
+Projects:
+- Analyzed public transport data using Python.

@@ -1,0 +1,6 @@
+Candidate ID: CANDIDATE_002
+Education: B.E. Information Technology
+Experience: 0.5 years
+Skills: Java, HTML, CSS, JavaScript
+Projects:
+- Created a sales dashboard using sample data.

@@ -1,0 +1,6 @@
+Candidate ID: CANDIDATE_005
+Education: B.Tech Computer Science
+Experience: 2 years
+Skills: Python, NLP, Deep Learning, TensorFlow
+Projects:
+- Built a student performance prediction project.

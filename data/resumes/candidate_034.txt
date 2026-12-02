@@ -1,0 +1,6 @@
+Candidate ID: CANDIDATE_034
+Education: B.E. Information Technology
+Experience: 1.5 years
+Skills: Power BI, Excel, SQL, Data Analysis
+Projects:
+- Created a sales dashboard using sample data.

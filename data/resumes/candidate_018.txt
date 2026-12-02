@@ -1,0 +1,6 @@
+Candidate ID: CANDIDATE_018
+Education: B.E. Information Technology
+Experience: 3 years
+Skills: React, JavaScript, Node.js, CSS
+Projects:
+- Created a sales dashboard using sample data.
